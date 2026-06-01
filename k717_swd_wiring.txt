@@ -1,0 +1,70 @@
+═══════════════════════════════════════════════════════
+   K717 ↔ ST-Link V2 SWD Wiring Diagram (CORRECTED)
+═══════════════════════════════════════════════════════
+
+⚠️ CRITICAL: ALL POWER OFF before connecting!
+   - Unplug keyboard USB
+   - Disconnect internal battery (JST connector)
+
+═══════════════════════════════════════════════════════
+J2 CONNECTOR ON K717 (top → bottom):
+
+  Position    Label on PCB    What it is
+  ────────    ────────────    ──────────
+  Hole 1      3.3V            Power supply
+  Hole 2      SWCK            Serial Wire Clock (SWCLK)
+  Hole 3      SWDIO           Serial Wire Data I/O
+  Hole 4      GND             Ground
+  Hole 5 ◼   GND             Ground (square pad = marker)
+
+  (The square-shaped pad marks pin 5 / GND for orientation)
+
+═══════════════════════════════════════════════════════
+ST-Link V2 CLONE (20-pin connector):
+
+  Pin  1 → 3.3V (often red wire)
+  Pin  4 → GND
+  Pin  6 → GND
+  Pin  7 → SWDIO
+  Pin  8 → GND
+  Pin  9 → SWCLK
+  Pin 12 → GND
+  Pin 14 → GND
+
+  (Always check silkscreen labels on YOUR ST-Link — clones vary!)
+
+═══════════════════════════════════════════════════════
+WIRING (4 wires total):
+
+   ST-Link V2          K717 J2
+   ──────────          ───────
+   Pin  1 (3.3V) ────► Hole 1 (3.3V)
+   Pin  9 (SWCLK)────► Hole 2 (SWCK)   ← clock
+   Pin  7 (SWDIO)────► Hole 3 (SWDIO)  ← data
+   Pin  4 (GND)  ────► Hole 4 (GND)
+
+   Hole 5 (GND) — leave unconnected (one GND is enough)
+
+═══════════════════════════════════════════════════════
+ORDER OF CONNECTION (do GND first, USB last):
+
+  1. Connect GND wire first   (ST-Link Pin 4 → J2 Hole 4)
+  2. Connect 3.3V wire        (ST-Link Pin 1 → J2 Hole 1)
+  3. Connect SWCLK wire       (ST-Link Pin 9 → J2 Hole 2)
+  4. Connect SWDIO wire       (ST-Link Pin 7 → J2 Hole 3)
+  5. THEN plug ST-Link USB to PC
+
+  Keyboard battery & USB stay DISCONNECTED throughout.
+  ST-Link supplies the 3.3V power.
+
+═══════════════════════════════════════════════════════
+COMMON WIRING MISTAKES TO AVOID:
+
+  ❌ Swapping SWCLK and SWDIO  → SWD will not respond
+  ❌ Connecting 3.3V to GND    → short circuit, may damage chip
+  ❌ Plugging keyboard USB     → conflicting power, may damage
+  ❌ Missing GND               → unstable / no communication
+  ❌ Loose wires               → dropped connection mid-flash
+                                → corrupted firmware
+
+═══════════════════════════════════════════════════════
